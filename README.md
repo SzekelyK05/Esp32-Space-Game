@@ -1,7 +1,7 @@
 # Esp32-Space-Game
 
 ## Bill of Materials
-The project needs an esp32 (ESP32-WROOM-32), 0.96 inch oled display,  HW-508 passive buzzer, 2 tactile switch buttons, breadboard and jumper wires.
+The project needs an esp32 (ESP32-WROOM-32), 0.96 inch oled display,  HW-508 passive buzzer, tactile switch buttonn, HW-504 joystick module, breadboard and jumper wires.
 For the hand input mode, a HC-SR04 ultrasonic sensor*.
 No soldering needed.
 
@@ -16,12 +16,15 @@ Oled display:       SCL -> Pin 22
                     GND -> GND
                     VCC -> 3V3
 
-### Button control
-UP button:          Left leg -> Pin 18
-                    Right leg -> GND
+### Handheld control
+Button:         Left leg -> Pin 23
+                Right leg -> GND
 
-DOWN button:        Left leg -> Pin 19
-                    Right leg -> GND
+Joystick:       GND -> GND
+                +5V -> VIN
+                VRx -> Pin 32
+                VRy -> Pin 33
+                SW -> empty (possible future developement)
 
 ### Hand control
 Ultrasonic sensor:  Vcc -> VIN
@@ -38,7 +41,7 @@ Adafruit_GFX, Adafruit_SSD1306, Wire
 ## User guide
 By giving power to the Esp-32, the menu of the game will appear. Here the high score is visible.
 
-After pressing any of the 2 buttons(UP/DOWN), the game will start. 
+After pressing the button, the game will start. 
 The player is controlling a spaceship and shoots lasers automatically. On the right, 2 types enemies are spawning(Alien, Ufo) and are aproaching the left side.
 The objective is to shoot the enemies before they reach the left end of the screen. After shooting any enemy, the score will increase.
 If an enemy reaches the left end, the game will end and the menu will appear again.
@@ -46,6 +49,7 @@ If an enemy reaches the left end, the game will end and the menu will appear aga
 ## Code features
 After every fifth score, the pace of the game increases (and decreases after every 20th).
 Random spawning point for the enemies on the y-axis.
+Different ship speed based on how much the is joystick tilted.
 Special game sounds made using frequency sweepes.
 Background stars made by randomly spawning pixels on the screen.
 
