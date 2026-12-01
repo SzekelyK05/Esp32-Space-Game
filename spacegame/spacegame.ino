@@ -124,6 +124,19 @@ void handleMenu()
 
       if(digitalRead(BTN) == LOW)
       {
+        int countdown = 3;
+        while(countdown >= 0)
+        {
+          display.clearDisplay();
+          display.setTextSize(2);
+          display.setTextColor(SSD1306_WHITE);
+          display.setCursor(60, 25);
+          display.print(countdown);
+          display.display();
+          delay(1000);
+          countdown--;
+        }
+        
         shipY = 20;
         shipX = 20;
         score = 0;
@@ -135,11 +148,10 @@ void handleMenu()
         alien2Y = random(20, 56);
         hitAlien2 = false;
 
-        shotX = 20;
+        shotX = 139;
         shotposY = 26;
         obsspeed=5;
         State=game;
-        playLaserSound();
       }
 }
 
